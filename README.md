@@ -16,3 +16,9 @@ File structure:
 - best.pt - is YOLOv11 neural network weights 
 - GateController.rar - is an archive with Java code for Android app
 - GateController.apk - is a working build of the Android application
+
+The connection scheme is shown below:
+![connection scheme](https://github.com/Blokk24/automated-gate/blob/main/scheme.png?raw=true)
+
+To verify the software’s functionality, a prototype was developed, which is shown in the picture below::
+![protoype photo](https://github.com/Blokk24/automated-gate/blob/main/prototype.png?raw=true)
