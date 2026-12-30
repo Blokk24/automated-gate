@@ -1,6 +1,6 @@
 <h2>Automated gate system</h2>
 This project is a software for an automatic barrier gate system. The system has two esp32 microcontrollers, an external python server and a client android smartphone. 
-The project was created as an alternative to expensive automation systems and is an affordable and convenient solution for small and medium-sized organizations. It is implied that the microcontroller performs work with peripherals and communicates with the server via Wi‑Fi; the server processes the data from the microcontroller and returns its decision. The microcontroller and the server can operate autonomously, and the application is the main tool for managing the system for the user. The system uses the HTTP protocol with AES‑CGM encryption.
+The project was created as an alternative to expensive automation systems and is an affordable and convenient solution for small and medium-sized organizations. It is implied that the microcontroller performs work with peripherals and communicates with the server via Wi‑Fi; the server processes the data from the microcontroller and returns its decision. The microcontroller and the server can operate autonomously, and the application is the main tool for managing the system for the user. The system uses the HTTP protocol with AES‑GCM encryption.
 
 The project is on hold. It has not been closed, but it has been brought to a logical checkpoint where it is capable of:
 - recognizing car license plates
