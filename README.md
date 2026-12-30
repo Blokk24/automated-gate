@@ -11,7 +11,7 @@ The project is on hold. It has not been closed, but it has been brought to a log
 File structure:
 - module-cam.ino - is C++ code for esp32-cam module
 - module-servo.ino - is C++ code for esp32 module connected to servo
-- http_gates_server.py - is python code for external server
+- http_gate_server.py - is python code for external server
 - recognition.py - is additional python code for external server 
 - best.pt - is YOLOv11 neural network weights 
 - GateController.rar - is an archive with Java code for Android app
