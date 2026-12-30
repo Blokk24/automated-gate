@@ -6,10 +6,8 @@ bool memory = 0;
 void setServoAngle(int angle) {
   if (angle < 0)   angle = 0;
   if (angle > 180) angle = 180;
-
   int pulse_us = 500 + (angle * (2400 - 500)) / 180;
   uint32_t duty = ((uint64_t)pulse_us * 65535) / 20000;
-
   ledcWrite(SERVO_PIN, duty);
 }
 

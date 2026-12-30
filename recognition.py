@@ -9,8 +9,6 @@ ALLOWED_NUMBERS = '0123456789'
 ALLOWED_CHARS = ALLOWED_NUMBERS + ALLOWED_LETTERS
 
 def preprocess_image(img):
-    """Увеличивает, переводит в Ч/Б и повышает контраст"""
-    # Увеличение
     h, w = img.shape[:2]    
     target_width = int(round((TARGET_HEIGHT / h) * w))
     if h > TARGET_HEIGHT:
@@ -18,10 +16,8 @@ def preprocess_image(img):
     else:
         img = cv2.resize(img, dsize = (target_width, TARGET_HEIGHT), interpolation=cv2.INTER_CUBIC)
 
-    # Перевод в оттенки серого
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
-    # Бинаризация Оцу
     _, thresh = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
 
     return thresh
@@ -64,11 +60,13 @@ def recognition(image, yolo, ocr, conf=0.5):
     model - файл с весами YOLO \n
     gpu - True/False имеется ли видеокарта NVIDIA"""
 
-    results = yolo(image, conf=conf) #, verbose=False)
+    results = yolo(image, conf=conf, max_det=1) #, verbose=False)
 
-    boxes = results[0].boxes 
+    result = results[0]
+
+    boxes = result.boxes 
     if len(boxes) == 0:
-        return "" 
+        return "", image
     
     coords = boxes.xyxy[0].tolist()
 
@@ -84,12 +82,14 @@ def recognition(image, yolo, ocr, conf=0.5):
     )
 
     if not results:
-        return ""
+        return "", image
 
     raw_text = ''.join(results)
     final_text = fix_common_mistakes(raw_text)
 
-    return final_text
+    print("detected: " + final_text)
+
+    return final_text, result.plot()
     
 if __name__ == '__main__':
     recognition()
